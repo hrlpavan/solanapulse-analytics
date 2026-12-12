@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SolanaPulse | Launchpad Survival &amp; Narrative Rotation Research Terminal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --apple-bg: #f5f5f7;
+      --apple-white: #ffffff;
+      --apple-text-dark: #1d1d1f;
+      --apple-text-sub: #515154;
+      --apple-text-muted: #86868b;
+      --apple-blue: #0071e3;
+      --apple-blue-deep: #0052cc;
+      --apple-border: rgba(0, 0, 0, 0.08);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+      --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", monospace;
+      --green: #1e8e3e;
+      --amber: #b25e09;
+      --red: #d93025;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; font-family: var(--font-sans); }
+    body { background: var(--apple-bg); color: var(--apple-text-dark); min-height: 100vh; line-height: 1.5; }
+
+    .apple-ribbon {
+      background: #f5f5f7;
+      border-bottom: 1px solid var(--apple-border);
+      text-align: center;
+      padding: 8px 14px;
+      font-size: 12px;
+      color: var(--apple-text-sub);
+    }
+    .apple-ribbon a { color: var(--apple-blue); text-decoration: none; font-weight: 600; }
+
+    .apple-nav {
+      min-height: 52px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(16px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--apple-border);
+    }
+    .nav-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      height: 52px;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--apple-text-dark);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .nav-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(0, 113, 227, 0.1);
+      color: var(--apple-blue);
+    }
+    .btn {
+      border: none;
+      border-radius: 980px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--apple-blue); color: #fff; }
+    .btn-primary:hover { background: var(--apple-blue-deep); }
+    .btn-secondary { background: #fff; color: var(--apple-text-dark); border: 1px solid var(--apple-border); }
+    .btn-secondary:hover { background: #f0f0f2; }
+
+    .container { max-width: 1160px; margin: 0 auto; padding: 24px 20px 60px; }
+    .hero { margin-bottom: 22px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; }
+    .hero h1 { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
+    .hero p { color: var(--apple-text-sub); font-size: 14px; margin-top: 6px; max-width: 680px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+    @media (max-width: 860px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-card { background: #fff; border: 1px solid var(--apple-border); border-radius: 16px; padding: 16px; }
+    .kpi-label { font-size: 12px; color: var(--apple-text-muted); font-weight: 500; }
+    .kpi-val { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 4px 0 2px; font-family: var(--font-mono); }
+    .kpi-sub { font-size: 12px; color: var(--apple-text-sub); }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--apple-border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.025);
+    }
+    .card-title { font-size: 14px; font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .two-col { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
+    @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+
+    .brief-box {
+      background: #f5f5f7;
+      border: 1px solid var(--apple-border);
+      border-radius: 12px;
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      white-space: pre-wrap;
+      line-height: 1.55;
+      color: var(--apple-text-dark);
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      text-align: left; font-size: 11px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--apple-text-muted); padding: 8px 10px;
+      border-bottom: 1px solid var(--apple-border);
+    }
+    td { padding: 10px; border-bottom: 1px solid rgba(0, 0, 0, 0.04); font-family: var(--font-mono); font-size: 12.5px; }
+    td.sans { font-family: var(--font-sans); font-weight: 600; }
+
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .pill-alive { background: rgba(30, 142, 62, 0.12); color: var(--green); }
+    .pill-thin { background: rgba(178, 94, 9, 0.12); color: #b25e09; }
+    .pill-zombie { background: rgba(217, 48, 37, 0.12); color: var(--red); }
+
+    .muted { color: var(--apple-text-muted); font-size: 12px; }
+    .error-box {
+      background: rgba(217, 48, 37, 0.08);
+      border: 1px solid rgba(217, 48, 37, 0.25);
+      color: var(--red);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="apple-ribbon">
+    Solana Launchpad Survival &amp; Narrative Rotation Research · Powered by
+    <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> &amp; Solana Mainnet RPC
+  </div>
+
+  <nav class="apple-nav">
+    <div class="nav-container">
+      <a href="/" class="nav-brand">
+        <span>SolanaPulse</span>
+        <span class="nav-badge">Research &amp; Brief Generator</span>
+      </a>
+      <button id="refreshBtn" class="btn btn-primary">Refresh Live Study</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Launchpad Survival &amp; Narrative Rotation</h1>
+        <p>
+          Live quantitative study measuring how many newly launched Solana pools retain real liquidity (&gt;$25k TVL),
+          which DEXs survive best, and where Solana sector capital is rotating — with one-click shareable briefs.
+        </p>
+      </div>
+      <div id="sourceMeta" class="muted">Loading live data...</div>
+    </section>
+
+    <div id="errorBox" class="error-box"></div>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">New Pool Survival Rate (&gt;$25k TVL)</div>
+        <div id="kpiSurvival" class="kpi-val">—</div>
+        <div id="kpiSurvivalSub" class="kpi-sub">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Median New Pool TVL</div>
+        <div id="kpiMedianTvl" class="kpi-val">—</div>
+        <div id="kpiSampleSub" class="kpi-sub">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Leading 7d Narrative</div>
+        <div id="kpiNarrative" class="kpi-val pos">—</div>
+        <div id="kpiNarrativeSub" class="kpi-sub">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Solana Mainnet Telemetry</div>
+        <div id="kpiTps" class="kpi-val">—</div>
+        <div id="kpiEpoch" class="kpi-sub">—</div>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section class="card">
+        <div class="card-title">
+          <span>Launchpad &amp; DEX Survival Breakdown</span>
+          <span class="muted">Green: Alive (&gt;$25k) · Amber: Thin ($5k–$25k) · Red: Zombie (&lt;$5k)</span>
+        </div>
+        <svg id="survivalChart" viewBox="0 0 640 240" style="width:100%;height:240px;display:block;"></svg>
+      </section>
+
+      <section class="card">
+        <div class="card-title">
+          <span>Auto-Generated Shareable X Thread</span>
+          <div style="display:flex;gap:8px;">
+            <button id="copyXBtn" class="btn btn-secondary">Copy X Thread</button>
+            <button id="downloadMdBtn" class="btn btn-secondary">Download .md</button>
+          </div>
+        </div>
+        <div id="xThreadBox" class="brief-box">Generating live brief...</div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-title">
+        <span>Solana Narrative &amp; Sector Rotation (Non-Stablecoin Ecosystem)</span>
+        <span class="muted">Sorted by 7d average performance</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Sector</th>
+              <th>Tokens</th>
+              <th>Market Share</th>
+              <th>24h Avg</th>
+              <th>7d Avg</th>
+              <th>24h Volume</th>
+              <th>Top 7d Mover</th>
+            </tr>
+          </thead>
+          <tbody id="narrativeBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">
+        <span>Top Surviving New Solana Pools</span>
+        <span class="muted">Sorted by live reserve TVL</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Pool</th>
+              <th>DEX / Launchpad</th>
+              <th>TVL (USD)</th>
+              <th>24h Volume</th>
+              <th>Vol / TVL</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="survivorsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const fmtUsd = (n) => "$" + Number(n || 0).toLocaleString(undefined, { maximumFractionDigits: 0 });
+    const fmtPct = (n) => `${Number(n || 0) >= 0 ? "+" : ""}${Number(n || 0).toFixed(2)}%`;
+
+    let latestBrief = { xThread: "", markdownReport: "" };
+
+    function renderSurvivalChart(byDex) {
+      const svg = document.getElementById("survivalChart");
+      const rows = (byDex || []).slice(0, 6);
+      if (!rows.length) { svg.innerHTML = ""; return; }
+      const W = 640, H = 240, left = 120, right = 30;
+      const barH = 22, gap = 14;
+      const maxCount = Math.max(...rows.map((r) => r.poolCount), 1);
+      const scale = (v) => (v / maxCount) * (W - left - right);
+
+      svg.innerHTML = rows
+        .map((r, i) => {
+          const y = 16 + i * (barH + gap);
+          const wAlive = scale(r.aliveCount);
+          const wThin = scale(r.thinCount);
+          const wZombie = scale(r.zombieCount);
+          return `
+            <text x="6" y="${y + 15}" font-size="12" font-weight="600" fill="#1d1d1f">${r.dex}</text>
+            <rect x="${left}" y="${y}" width="${wAlive}" height="${barH}" fill="#1e8e3e" rx="3" />
+            <rect x="${left + wAlive}" y="${y}" width="${wThin}" height="${barH}" fill="#d97706" rx="3" />
+            <rect x="${left + wAlive + wThin}" y="${y}" width="${wZombie}" height="${barH}" fill="#d93025" rx="3" />
+            <text x="${left + wAlive + wThin + wZombie + 8}" y="${y + 15}" font-size="11" fill="#515154">${r.survivalRatePct}% (${r.poolCount})</text>
+          `;
+        })
+        .join("");
+    }
+
+    async function loadReport() {
+      const btn = document.getElementById("refreshBtn");
+      const errBox = document.getElementById("errorBox");
+      errBox.style.display = "none";
+      btn.textContent = "Refreshing...";
+      btn.disabled = true;
+
+      try {
+        const res = await fetch("/api/report");
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Failed to load report");
+
+        const s = data.newPoolSurvival;
+        const n = data.narratives;
+        const t = data.telemetry;
+        latestBrief = data.brief;
+
+        document.getElementById("sourceMeta").textContent =
+          `Updated ${new Date(data.generatedAt).toLocaleTimeString()} · ${data.sources.onchain}`;
+
+        document.getElementById("kpiSurvival").textContent = `${s.overallSurvivalPct}%`;
+        document.getElementById("kpiSurvivalSub").textContent =
+          `${s.aliveCount} Alive · ${s.thinCount} Thin · ${s.zombieCount} Zombie`;
+
+        document.getElementById("kpiMedianTvl").textContent = fmtUsd(s.medianTvlUsd);
+        document.getElementById("kpiSampleSub").textContent = `Across ${s.sampleSize} new Solana pools`;
+
+        const topSec = n.sectors?.[0];
+        document.getElementById("kpiNarrative").textContent = topSec ? topSec.sector : "N/A";
+        document.getElementById("kpiNarrative").className = `kpi-val ${topSec && topSec.avg7dPct >= 0 ? "pos" : "neg"}`;
+        document.getElementById("kpiNarrativeSub").textContent = topSec
+          ? `${fmtPct(topSec.avg7dPct)} 7d avg · ${topSec.marketSharePct}% share`
+          : "—";
+
+        document.getElementById("kpiTps").textContent = t.liveTps ? `${t.liveTps.toLocaleString()} TPS` : "N/A";
+        document.getElementById("kpiEpoch").textContent = t.epoch ? `Epoch ${t.epoch} · Slot ${t.absoluteSlot}` : "RPC unavailable";
+
+        document.getElementById("xThreadBox").textContent = latestBrief.xThread;
+        renderSurvivalChart(s.byDex);
+
+        document.getElementById("narrativeBody").innerHTML = (n.sectors || [])
+          .map(
+            (sec) => `
+          <tr>
+            <td class="sans">${sec.sector}</td>
+            <td>${sec.tokenCount}</td>
+            <td>${sec.marketSharePct}%</td>
+            <td class="${sec.avg24hPct >= 0 ? "pos" : "neg"}">${fmtPct(sec.avg24hPct)}</td>
+            <td class="${sec.avg7dPct >= 0 ? "pos" : "neg"}">${fmtPct(sec.avg7dPct)}</td>
+            <td>${fmtUsd(sec.volume24hUsd)}</td>
+            <td>${sec.top7dMover ? `${sec.top7dMover.symbol} (${fmtPct(sec.top7dMover.change7dPct)})` : "—"}</td>
+          </tr>`
+          )
+          .join("");
+
+        document.getElementById("survivorsBody").innerHTML = (s.topSurvivors || [])
+          .map((p) => {
+            const cls = p.tier === "ALIVE" ? "pill-alive" : p.tier === "THIN" ? "pill-thin" : "pill-zombie";
+            return `
+            <tr>
+              <td class="sans">${p.name}</td>
+              <td>${p.dex}</td>
+              <td>${fmtUsd(p.tvlUsd)}</td>
+              <td>${fmtUsd(p.volume24hUsd)}</td>
+              <td>${p.churnRatio}x</td>
+              <td><span class="pill ${cls}">${p.tier}</span></td>
+            </tr>`;
+          })
+          .join("");
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.style.display = "block";
+      } finally {
+        btn.textContent = "Refresh Live Study";
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById("refreshBtn").addEventListener("click", loadReport);
+    document.getElementById("copyXBtn").addEventListener("click", async () => {
+      if (!latestBrief.xThread) return;
+      await navigator.clipboard.writeText(latestBrief.xThread);
+      const b = document.getElementById("copyXBtn");
+      b.textContent = "Copied!";
+      setTimeout(() => (b.textContent = "Copy X Thread"), 1500);
+    });
+    document.getElementById("downloadMdBtn").addEventListener("click", () => {
+      if (!latestBrief.markdownReport) return;
+      const blob = new Blob([latestBrief.markdownReport], { type: "text/markdown" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `solanapulse-brief-${new Date().toISOString().slice(0, 10)}.md`;
+      a.click();
+    });
+
+    loadReport();
+  </script>
+</body>
+</html>

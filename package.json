@@ -1,0 +1,20 @@
+{
+  "name": "solanapulse-analytics",
+  "version": "1.0.0",
+  "description": "Solana Launchpad Survival Study, Narrative Rotation Tracker & Shareable Research Brief Generator powered by CoinGecko API & Solana RPC",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node tests/analytics.test.mjs"
+  },
+  "keywords": [
+    "solana",
+    "coingecko",
+    "analytics",
+    "research",
+    "launchpad",
+    "narrative-rotation",
+    "defi"
+  ],
+  "license": "MIT"
+}
