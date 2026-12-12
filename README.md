@@ -34,3 +34,6 @@ Built for the **Long Tail: Analytics, Data & Media with CoinGecko Data** hackath
    npm start
    ```
    Open `http://127.0.0.1:4175`.
+
+## Screenshots
+![SolanaPulse Analytics](assets/01-analytics-dashboard.png)
